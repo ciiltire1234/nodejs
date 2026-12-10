@@ -34,31 +34,31 @@ app.get("/loadData",(req,res)=>{
 		res.json(result)
 	})
 })
-// app.get("/person",(req,res)=>{
-// 	res.sendFile(path.join(__dirname,"person.html"))
-// })
+app.get("/person",(req,res)=>{
+	res.sendFile(path.join(__dirname,"person.html"))
+})
 
-// app.post("/process",(req,res)=>{
-// 	name=req.body.txt1
-// 	tell=req.body.txt2
-// 	sex=req.body.sex 
-// 	nation=req.body.nation 
-// 	if(sex==="Male")
-// 	res.send(`Hello <b> sir: ${name}</b> i saw your nation <b>${nation}</b> i will contact you <b>${tell}</b>`)
-// 	else
-// 		res.send(`Hello <b> Madam: ${name}</b> i saw your nation <b>${nation}</b> i will contact you <b>${tell}</b>`)
-// })
+app.post("/process",(req,res)=>{
+	user_name=req.body.txt1
+	tell=req.body.txt2
+	sex=req.body.sex 
+	nation=req.body.nation 
+	if(sex==="Male")
+	res.send(`Hello <b> sir: ${user_name}</b> i saw your nation <b>${nation}</b> i will contact you <b>${tell}</b>`)
+	else
+		res.send(`Hello <b> Madam: ${user_name}</b> i saw your nation <b>${nation}</b> i will contact you <b>${tell}</b>`)
+})
 // app.get("/page1",(req,res)=>{
 // 	res.send(`<h1>Hello world</h1>`)
 // })
-// app.get("/page2",(req,res)=>{
-// 	res.sendFile(path.join(__dirname,"form.html"))
-// })
-// app.get("/process",(req,res)=>{
-// 	name=req.query.txt1
-// 	tell=req.query.txt2
-// 	res.send(`Hi <b>${name}</b> i will call you <b>${tell}</b>`)
-// })
+app.get("/page2",(req,res)=>{
+	res.sendFile(path.join(__dirname,"form.html"))
+})
+app.get("/process",(req,res)=>{
+	user_name=req.query.txt1
+	tell=req.query.txt2
+	res.send(`Hi <b>${user_name}</b> i will call you <b>${tell}</b>`)
+})
 app.listen(5000)
 // import express module
 // permission app
