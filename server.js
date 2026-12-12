@@ -1,16 +1,25 @@
-
+const multer = require("multer")
 const mysql=require("mysql2")
 const express=require("express")
 const path=require("path")
 const app=express()
 app.use(express.json())
-app.use(express.static("public"))
+app.use(express.static(path.join(__dirname,"Public")))
 app.use(express.urlencoded())
+const upload=multer({dest:path.join(__dirname,"Public","uploads")})
 const conn=mysql.createConnection({
 	host:"localhost",
 	user:"root",
 	password:"",
 	database:"apartiment_rental"
+})
+app.get("/upload",(req,res)=>{
+	res.sendFile(path.join(__dirname,"upload1.html"))
+})
+app.post("/upload",upload.single("txtfile"),(req,res)=>{
+	if(!req.file)
+		return res.status(400).send("Please choose a file to upload")
+	res.send("File uploaded successfully")
 })
 app.get("/people",(req,res)=>{
 	res.sendFile(path.join(__dirname,"people.html"))
